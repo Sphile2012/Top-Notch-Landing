@@ -9,8 +9,7 @@ import {
   Store,
   TrendingUp,
   ShieldCheck,
-  CheckCircle2,
-  Star
+  CheckCircle2
 } from "lucide-react";
 import { SiWhatsapp, SiMastercard, SiVisa } from "react-icons/si";
 
@@ -49,7 +48,6 @@ export default function LandingPage() {
           <div className="hidden md:flex items-center gap-8 font-medium text-sm text-foreground/80">
             <a href="#features" className="hover:text-primary transition-colors">Features</a>
             <a href="#how-it-works" className="hover:text-primary transition-colors">How it Works</a>
-            <a href="#testimonials" className="hover:text-primary transition-colors">Stories</a>
           </div>
           <div className="flex items-center gap-4">
             <Button variant="ghost" className="hidden sm:inline-flex">Sign In</Button>
@@ -291,63 +289,6 @@ export default function LandingPage() {
                 <p className="text-white/80 max-w-sm">Track staff performance, manage multi-profile businesses, and forecast next month's cashflow.</p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section id="testimonials" className="py-24 bg-muted/50 border-y border-border/50">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-6">Real stories from the hustle.</h2>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                quote: "Before VukaPay, I was writing everything in a book. Now I know exactly what's selling and my customers love the WhatsApp receipts.",
-                author: "Thabo M.",
-                role: "Spaza Shop Owner, Soweto",
-                rating: 5
-              },
-              {
-                quote: "The offline mode is a lifesaver during load shedding. I don't lose a single sale anymore. Best decision I made for my truck.",
-                author: "Sarah N.",
-                role: "Food Truck Operator, Cape Town",
-                rating: 5
-              },
-              {
-                quote: "I used the cashflow projector to get a micro-loan for new salon equipment. The approval was instant because all my sales were already recorded.",
-                author: "Lerato D.",
-                role: "Salon Owner, Mamelodi",
-                rating: 5
-              }
-            ].map((testimonial, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-card p-8 rounded-3xl border border-border shadow-sm"
-              >
-                <div className="flex gap-1 text-secondary mb-6">
-                  {[...Array(testimonial.rating)].map((_, j) => (
-                    <Star key={j} className="w-5 h-5 fill-current" />
-                  ))}
-                </div>
-                <p className="text-lg text-foreground mb-8 leading-relaxed">"{testimonial.quote}"</p>
-                <div className="flex items-center gap-4 mt-auto">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary font-display">
-                    {testimonial.author.charAt(0)}
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-foreground font-display">{testimonial.author}</h4>
-                    <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
           </div>
         </div>
       </section>
