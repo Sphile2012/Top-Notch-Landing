@@ -421,6 +421,9 @@ export default function LandingPage() {
             <a href="#how-it-works" className="hover:text-primary transition-colors">
               How it Works
             </a>
+            <a href="/about" className="hover:text-primary transition-colors">
+              About
+            </a>
           </div>
           <div className="flex items-center gap-4">
             <Button variant="ghost" className="hidden sm:inline-flex">
