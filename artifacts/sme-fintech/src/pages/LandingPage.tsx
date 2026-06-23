@@ -39,8 +39,6 @@ import {
 import { SiWhatsapp, SiMastercard, SiVisa } from "react-icons/si";
 
 import heroOwnerImg from "../assets/hero-owner.png";
-import foodTruckImg from "../assets/food-truck.png";
-import salonOwnerImg from "../assets/salon-owner.png";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -659,69 +657,6 @@ export default function LandingPage() {
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
-      </section>
-
-      {/* Use Cases */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-10 md:mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold mb-4 md:mb-6">
-              Built for the street, not the boardroom.
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-5 md:gap-8">
-            <div className="group relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] aspect-[4/3]">
-              <img
-                src={foodTruckImg}
-                alt="Food Truck"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src =
-                    "https://images.unsplash.com/photo-1565123409695-4b56bb615174?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 p-6 md:p-12">
-                <div className="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-3 md:mb-4">
-                  Food Vendors
-                </div>
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-white mb-2">
-                  Fast queues, happy customers.
-                </h3>
-                <p className="text-sm md:text-base text-white/80 max-w-sm">
-                  Tap to pay, instant WhatsApp receipts, and offline mode when
-                  the festival connection drops.
-                </p>
-              </div>
-            </div>
-
-            <div className="group relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] aspect-[4/3]">
-              <img
-                src={salonOwnerImg}
-                alt="Salon Owner"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src =
-                    "https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 p-6 md:p-12">
-                <div className="bg-secondary text-secondary-foreground text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-3 md:mb-4">
-                  Salons & Services
-                </div>
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-white mb-2">
-                  Bookings meets billing.
-                </h3>
-                <p className="text-sm md:text-base text-white/80 max-w-sm">
-                  Track staff performance, manage multi-profile businesses, and
-                  forecast next month's cashflow.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
