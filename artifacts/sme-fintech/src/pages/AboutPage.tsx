@@ -219,43 +219,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team */}
-      <section className="py-20 md:py-28">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-14"
-          >
-            <span className="text-xs font-bold text-primary uppercase tracking-widest mb-3 block">The Team</span>
-            <h2 className="text-3xl md:text-5xl font-display font-bold">People you can trust.</h2>
-            <p className="text-muted-foreground mt-3 max-w-xl mx-auto">
-              We have skin in the game. Many of us grew up in the communities we now serve.
-            </p>
-          </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-            {team.map((member, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="bg-card border border-border/50 rounded-3xl p-6 text-center hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all"
-              >
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${member.color} flex items-center justify-center mx-auto mb-4 shadow-lg`}>
-                  <span className="text-white font-black text-lg font-display">{member.avatar}</span>
-                </div>
-                <h3 className="font-bold font-display mb-0.5">{member.name}</h3>
-                <div className="text-xs text-primary font-semibold mb-3">{member.role}</div>
-                <p className="text-xs text-muted-foreground leading-relaxed">{member.bio}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5" />
