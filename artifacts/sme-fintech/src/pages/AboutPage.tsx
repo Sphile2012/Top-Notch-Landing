@@ -146,53 +146,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Origin story */}
-      <section className="py-20 bg-foreground text-background">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="text-xs font-bold text-primary uppercase tracking-widest mb-4 block">Our Story</span>
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-6 text-white">
-                It started with a R12,000 loss.
-              </h2>
-              <p className="text-white/70 leading-relaxed mb-4">
-                In 2021, our CEO Thabo's mother ran a spaza shop in Soweto. She trusted a POS terminal from a company that disappeared overnight — taking R12,000 of her savings with it.
-              </p>
-              <p className="text-white/70 leading-relaxed mb-4">
-                That day, Thabo called Priya. Together they asked a question: why does a spaza shop owner have fewer protections, worse tools, and more friction than a pick-n-pay franchise?
-              </p>
-              <p className="text-white/70 leading-relaxed">
-                Six months later, VukaPay was born — a platform designed from the ground up for the realities of township business: low connectivity, cash-heavy, WhatsApp-native, and community-rooted.
-              </p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="grid grid-cols-2 gap-4"
-            >
-              {[
-                { value: "10,000+", label: "Active businesses" },
-                { value: "R600M+", label: "Processed to date" },
-                { value: "4 years", label: "In the trenches" },
-                { value: "2 countries", label: "And expanding" },
-              ].map((s, i) => (
-                <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-6">
-                  <div className="text-3xl font-display font-black text-primary mb-1">{s.value}</div>
-                  <div className="text-sm text-white/60">{s.label}</div>
-                </div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
       {/* Timeline */}
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">
