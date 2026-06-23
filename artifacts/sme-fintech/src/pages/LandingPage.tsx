@@ -155,31 +155,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Stats / Impact Section */}
-      <section className="py-20 bg-primary text-primary-foreground relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-secondary/20 via-transparent to-transparent opacity-50" />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-              <div className="text-4xl md:text-5xl font-display font-bold mb-2">10k+</div>
-              <div className="text-primary-foreground/80 font-medium">Active Businesses</div>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
-              <div className="text-4xl md:text-5xl font-display font-bold mb-2">R50M+</div>
-              <div className="text-primary-foreground/80 font-medium">Processed Monthly</div>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
-              <div className="text-4xl md:text-5xl font-display font-bold mb-2">100%</div>
-              <div className="text-primary-foreground/80 font-medium">Offline Capable</div>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }}>
-              <div className="text-4xl md:text-5xl font-display font-bold mb-2">24/7</div>
-              <div className="text-primary-foreground/80 font-medium">WhatsApp Support</div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
       {/* Features Grid */}
       <section id="features" className="py-24 relative">
         <div className="container mx-auto px-4">
