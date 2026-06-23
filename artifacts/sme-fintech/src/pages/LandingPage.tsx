@@ -535,61 +535,62 @@ export default function LandingPage() {
             {features.map((feature, i) => {
               const isSelected = selectedFeature === i;
               return (
-                <motion.button
+                <motion.div
                   key={i}
-                  data-testid={`feature-card-${i}`}
                   initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                  onClick={() => handleFeatureClick(i)}
-                  className={`text-left p-6 rounded-3xl border transition-all duration-300 group cursor-pointer relative overflow-hidden ${
-                    isSelected
-                      ? "border-primary bg-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]"
-                      : "border-border/50 bg-card hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 hover:scale-[1.01]"
-                  }`}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.05, duration: 0.4 }}
                 >
-                  <div
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-colors ${
+                  <button
+                    type="button"
+                    data-testid={`feature-card-${i}`}
+                    onClick={() => handleFeatureClick(i)}
+                    className={`w-full text-left p-6 rounded-3xl border transition-all duration-300 group cursor-pointer relative overflow-hidden ${
                       isSelected
-                        ? "bg-white/20"
-                        : "bg-primary/10"
+                        ? "border-primary bg-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]"
+                        : "border-border/50 bg-card hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 hover:scale-[1.01]"
                     }`}
                   >
-                    <feature.icon
-                      className={`w-6 h-6 ${isSelected ? "text-white" : "text-primary"}`}
-                    />
-                  </div>
-                  <h3
-                    className={`text-base font-bold font-display mb-2 ${
-                      isSelected ? "text-white" : "text-foreground"
-                    }`}
-                  >
-                    {feature.title}
-                  </h3>
-                  <p
-                    className={`text-xs leading-relaxed line-clamp-2 ${
-                      isSelected ? "text-white/80" : "text-muted-foreground"
-                    }`}
-                  >
-                    {feature.desc}
-                  </p>
-                  <div
-                    className={`mt-4 flex items-center gap-1 text-xs font-semibold ${
-                      isSelected ? "text-white/90" : "text-primary"
-                    }`}
-                  >
-                    {isSelected ? (
-                      <>
-                        <X className="w-3 h-3" /> Close
-                      </>
-                    ) : (
-                      <>
-                        <ChevronRight className="w-3 h-3" /> Explore
-                      </>
-                    )}
-                  </div>
-                </motion.button>
+                    <div
+                      className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-colors ${
+                        isSelected ? "bg-white/20" : "bg-primary/10"
+                      }`}
+                    >
+                      <feature.icon
+                        className={`w-6 h-6 ${isSelected ? "text-white" : "text-primary"}`}
+                      />
+                    </div>
+                    <h3
+                      className={`text-base font-bold font-display mb-2 ${
+                        isSelected ? "text-white" : "text-foreground"
+                      }`}
+                    >
+                      {feature.title}
+                    </h3>
+                    <p
+                      className={`text-xs leading-relaxed line-clamp-2 ${
+                        isSelected ? "text-white/80" : "text-muted-foreground"
+                      }`}
+                    >
+                      {feature.desc}
+                    </p>
+                    <div
+                      className={`mt-4 flex items-center gap-1 text-xs font-semibold ${
+                        isSelected ? "text-white/90" : "text-primary"
+                      }`}
+                    >
+                      {isSelected ? (
+                        <>
+                          <X className="w-3 h-3" /> Close
+                        </>
+                      ) : (
+                        <>
+                          <ChevronRight className="w-3 h-3" /> Explore
+                        </>
+                      )}
+                    </div>
+                  </button>
+                </motion.div>
               );
             })}
           </div>
