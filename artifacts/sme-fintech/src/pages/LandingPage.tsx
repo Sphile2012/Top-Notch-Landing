@@ -393,7 +393,7 @@ export default function LandingPage() {
 
               <motion.h1
                 variants={fadeIn}
-                className="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-[1.1] mb-6 tracking-tight"
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-[1.1] mb-6 tracking-tight"
               >
                 One platform. <br />
                 Every tool your{" "}
@@ -453,7 +453,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative lg:h-[600px] flex items-center justify-center"
+              className="relative h-[320px] sm:h-[420px] lg:h-[600px] flex items-center justify-center"
             >
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-[3rem] transform rotate-3 scale-105 -z-10" />
               <img
@@ -531,7 +531,7 @@ export default function LandingPage() {
             Select a feature to explore its capabilities
           </p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
             {features.map((feature, i) => {
               const isSelected = selectedFeature === i;
               return (
@@ -545,7 +545,7 @@ export default function LandingPage() {
                     type="button"
                     data-testid={`feature-card-${i}`}
                     onClick={() => handleFeatureClick(i)}
-                    className={`w-full text-left p-6 rounded-3xl border transition-all duration-300 group cursor-pointer relative overflow-hidden ${
+                    className={`w-full text-left p-4 md:p-6 rounded-2xl md:rounded-3xl border transition-all duration-300 group cursor-pointer relative overflow-hidden ${
                       isSelected
                         ? "border-primary bg-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]"
                         : "border-border/50 bg-card hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 hover:scale-[1.01]"
@@ -607,17 +607,17 @@ export default function LandingPage() {
                 className="mt-6 rounded-3xl border border-primary/20 bg-card overflow-hidden shadow-xl shadow-primary/5"
               >
                 {/* Panel Header */}
-                <div className={`bg-gradient-to-r ${active.accent} border-b border-primary/10 p-8 md:p-10`}>
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-5">
-                      <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center shadow-lg shadow-primary/30 flex-shrink-0">
-                        <active.icon className="w-8 h-8 text-white" />
+                <div className={`bg-gradient-to-r ${active.accent} border-b border-primary/10 p-5 sm:p-8 md:p-10`}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start sm:items-center gap-3 sm:gap-5 flex-1 min-w-0">
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-primary flex items-center justify-center shadow-lg shadow-primary/30 flex-shrink-0">
+                        <active.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                       </div>
-                      <div>
-                        <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-1">
+                      <div className="min-w-0">
+                        <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-1">
                           {active.title}
                         </h3>
-                        <p className="text-muted-foreground max-w-2xl">{active.desc}</p>
+                        <p className="text-sm sm:text-base text-muted-foreground">{active.desc}</p>
                       </div>
                     </div>
                     <button
@@ -631,8 +631,8 @@ export default function LandingPage() {
                 </div>
 
                 {/* Sub-features */}
-                <div className="p-8 md:p-10">
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <div className="p-5 sm:p-8 md:p-10">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                     {active.subFeatures.map((sub, j) => (
                       <motion.div
                         key={j}
@@ -663,16 +663,16 @@ export default function LandingPage() {
       </section>
 
       {/* Use Cases */}
-      <section className="py-24">
+      <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-6">
+          <div className="text-center mb-10 md:mb-16">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold mb-4 md:mb-6">
               Built for the street, not the boardroom.
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="group relative overflow-hidden rounded-[2.5rem] aspect-square md:aspect-[4/3]">
+          <div className="grid md:grid-cols-2 gap-5 md:gap-8">
+            <div className="group relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] aspect-[4/3]">
               <img
                 src={foodTruckImg}
                 alt="Food Truck"
@@ -683,21 +683,21 @@ export default function LandingPage() {
                 }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 p-8 md:p-12">
-                <div className="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-4">
+              <div className="absolute bottom-0 left-0 p-6 md:p-12">
+                <div className="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-3 md:mb-4">
                   Food Vendors
                 </div>
-                <h3 className="text-3xl font-display font-bold text-white mb-2">
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-white mb-2">
                   Fast queues, happy customers.
                 </h3>
-                <p className="text-white/80 max-w-sm">
+                <p className="text-sm md:text-base text-white/80 max-w-sm">
                   Tap to pay, instant WhatsApp receipts, and offline mode when
                   the festival connection drops.
                 </p>
               </div>
             </div>
 
-            <div className="group relative overflow-hidden rounded-[2.5rem] aspect-square md:aspect-[4/3]">
+            <div className="group relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] aspect-[4/3]">
               <img
                 src={salonOwnerImg}
                 alt="Salon Owner"
@@ -708,14 +708,14 @@ export default function LandingPage() {
                 }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 p-8 md:p-12">
-                <div className="bg-secondary text-secondary-foreground text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-4">
+              <div className="absolute bottom-0 left-0 p-6 md:p-12">
+                <div className="bg-secondary text-secondary-foreground text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-3 md:mb-4">
                   Salons & Services
                 </div>
-                <h3 className="text-3xl font-display font-bold text-white mb-2">
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-white mb-2">
                   Bookings meets billing.
                 </h3>
-                <p className="text-white/80 max-w-sm">
+                <p className="text-sm md:text-base text-white/80 max-w-sm">
                   Track staff performance, manage multi-profile businesses, and
                   forecast next month's cashflow.
                 </p>
@@ -729,15 +729,15 @@ export default function LandingPage() {
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-sunset opacity-10" />
         <div className="container mx-auto px-4 relative z-10">
-          <div className="bg-foreground text-background rounded-[3rem] p-10 md:p-20 text-center max-w-5xl mx-auto shadow-2xl relative overflow-hidden">
+          <div className="bg-foreground text-background rounded-[2rem] md:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center max-w-5xl mx-auto shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary rounded-full blur-[100px] opacity-50" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary rounded-full blur-[100px] opacity-50" />
 
             <div className="relative z-10">
-              <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
+              <h2 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold mb-4 md:mb-6">
                 Stop managing. Start growing.
               </h2>
-              <p className="text-xl text-white/70 mb-10 max-w-2xl mx-auto">
+              <p className="text-base sm:text-xl text-white/70 mb-8 md:mb-10 max-w-2xl mx-auto">
                 Join thousands of South African entrepreneurs who have taken
                 control of their business with VukaPay.
               </p>
