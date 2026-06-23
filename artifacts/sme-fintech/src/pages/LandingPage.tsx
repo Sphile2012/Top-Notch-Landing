@@ -663,9 +663,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Stats Strip */}
-      <StatsStrip />
-
       {/* Features Grid */}
       <section id="features" className="py-24 relative">
         <div className="container mx-auto px-4">
