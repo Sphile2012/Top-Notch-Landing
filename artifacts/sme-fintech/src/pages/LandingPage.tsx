@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
@@ -35,6 +35,12 @@ import {
   DollarSign,
   FileText,
   Building2,
+  Download,
+  Plug,
+  Rocket,
+  TrendingDown,
+  BarChart,
+  Headphones,
 } from "lucide-react";
 import { SiWhatsapp, SiMastercard, SiVisa } from "react-icons/si";
 
@@ -326,6 +332,66 @@ const features: Feature[] = [
   },
 ];
 
+function StatsStrip() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [counts, setCounts] = useState([0, 0, 0, 0]);
+
+  const targets = [10000, 50, 100, 24];
+  const labels = ["Businesses", "Million Rand/Month", "% Offline Ready", "/7 Support"];
+  const prefixes = ["", "R", "", ""];
+  const suffixes = ["+", "M+", "%", ""];
+  const icons = [Users, TrendingUp, WifiOff, Headphones];
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
+      { threshold: 0.3 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    const duration = 1600;
+    const steps = 50;
+    const interval = duration / steps;
+    let step = 0;
+    const timer = setInterval(() => {
+      step++;
+      const progress = Math.min(step / steps, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      setCounts(targets.map((t) => Math.round(t * ease)));
+      if (step >= steps) clearInterval(timer);
+    }, interval);
+    return () => clearInterval(timer);
+  }, [visible]);
+
+  return (
+    <div ref={ref} className="bg-foreground text-background py-10">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {targets.map((_, i) => {
+            const Icon = icons[i];
+            return (
+              <div key={i} className="flex flex-col items-center gap-2">
+                <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center mb-1">
+                  <Icon className="w-5 h-5 text-primary" />
+                </div>
+                <div className="text-3xl md:text-4xl font-display font-black text-white">
+                  {prefixes[i]}{counts[i].toLocaleString()}{suffixes[i]}
+                </div>
+                <div className="text-sm text-white/60 font-medium">{labels[i]}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function LandingPage() {
   const [selectedFeature, setSelectedFeature] = useState<number | null>(null);
 
@@ -463,53 +529,139 @@ export default function LandingPage() {
                     "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80";
                 }}
               />
-              <div
-                className="absolute -bottom-6 -left-6 bg-card p-4 rounded-2xl shadow-xl border border-border/50 animate-bounce"
-                style={{ animationDuration: "3s" }}
-              >
+              {/* Floating badge — payment */}
+              <div className="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6 bg-card p-3 md:p-4 rounded-2xl shadow-xl border border-border/50 animate-float z-10">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
-                    <CheckCircle2 className="w-6 h-6 text-green-600" />
+                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-green-100 flex items-center justify-center">
+                    <CheckCircle2 className="w-5 h-5 md:w-6 md:h-6 text-green-600" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-foreground">
-                      Payment Received
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      R 450.00 via SnapScan
-                    </p>
+                    <p className="text-xs md:text-sm font-bold text-foreground">Payment Received</p>
+                    <p className="text-xs text-muted-foreground">R 450.00 via SnapScan</p>
                   </div>
                 </div>
+              </div>
+              {/* Floating badge — stock alert */}
+              <div className="absolute -top-3 -right-3 md:-top-4 md:-right-4 bg-card p-3 rounded-2xl shadow-xl border border-border/50 animate-float-slow z-10">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center">
+                    <Bell className="w-4 h-4 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-foreground">Low Stock Alert</p>
+                    <p className="text-xs text-muted-foreground">Maize Meal — 3 left</p>
+                  </div>
+                </div>
+              </div>
+              {/* Floating badge — WhatsApp */}
+              <div className="hidden md:flex absolute top-1/2 -left-8 bg-green-500 text-white p-3 rounded-2xl shadow-xl items-center gap-2 animate-float" style={{ animationDelay: "2s" }}>
+                <SiWhatsapp className="w-4 h-4" />
+                <span className="text-xs font-bold">Receipt sent!</span>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Logos */}
-      <section className="py-10 border-y border-border/50 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <p className="text-center text-sm font-semibold text-muted-foreground mb-6 uppercase tracking-wider">
-            Accept payments from everywhere
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 grayscale">
-            <div className="flex items-center gap-2">
-              <SiMastercard className="w-8 h-8" />
-              <span className="text-xl font-bold font-display">Mastercard</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <SiVisa className="w-8 h-8" />
-              <span className="text-xl font-bold font-display">Visa</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <SiWhatsapp className="w-8 h-8" />
-              <span className="text-xl font-bold font-display">WhatsApp</span>
-            </div>
-            <span className="text-xl font-bold font-display">SnapScan</span>
-            <span className="text-xl font-bold font-display">MTN MoMo</span>
+      {/* Logos — marquee */}
+      <section className="py-10 border-y border-border/50 bg-muted/30 overflow-hidden">
+        <p className="text-center text-xs font-semibold text-muted-foreground mb-5 uppercase tracking-widest">
+          Accept payments from everywhere
+        </p>
+        <div className="relative flex">
+          <div className="flex animate-marquee items-center gap-14 pr-14 whitespace-nowrap opacity-60 grayscale">
+            {[
+              <><SiMastercard className="w-7 h-7" /><span className="text-lg font-bold font-display">Mastercard</span></>,
+              <><SiVisa className="w-7 h-7" /><span className="text-lg font-bold font-display">Visa</span></>,
+              <><SiWhatsapp className="w-7 h-7" /><span className="text-lg font-bold font-display">WhatsApp</span></>,
+              <><span className="text-lg font-bold font-display">SnapScan</span></>,
+              <><span className="text-lg font-bold font-display">MTN MoMo</span></>,
+              <><span className="text-lg font-bold font-display">eWallet</span></>,
+              <><span className="text-lg font-bold font-display">Ozow</span></>,
+            ].map((item, i) => (
+              <div key={i} className="flex items-center gap-2">{item}</div>
+            ))}
+            {/* duplicate for seamless loop */}
+            {[
+              <><SiMastercard className="w-7 h-7" /><span className="text-lg font-bold font-display">Mastercard</span></>,
+              <><SiVisa className="w-7 h-7" /><span className="text-lg font-bold font-display">Visa</span></>,
+              <><SiWhatsapp className="w-7 h-7" /><span className="text-lg font-bold font-display">WhatsApp</span></>,
+              <><span className="text-lg font-bold font-display">SnapScan</span></>,
+              <><span className="text-lg font-bold font-display">MTN MoMo</span></>,
+              <><span className="text-lg font-bold font-display">eWallet</span></>,
+              <><span className="text-lg font-bold font-display">Ozow</span></>,
+            ].map((item, i) => (
+              <div key={"b" + i} className="flex items-center gap-2">{item}</div>
+            ))}
           </div>
         </div>
       </section>
+
+      {/* How It Works */}
+      <section id="how-it-works" className="py-20 md:py-28 bg-muted/20">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center max-w-2xl mx-auto mb-14"
+          >
+            <span className="inline-flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-widest mb-4 px-3 py-1 rounded-full border border-primary/30 bg-primary/5">
+              <Rocket className="w-3.5 h-3.5" /> Quick Setup
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold mb-4">
+              Up and running in minutes.
+            </h2>
+            <p className="text-muted-foreground text-lg">No bank visits. No paperwork. No waiting.</p>
+          </motion.div>
+
+          <div className="relative grid md:grid-cols-3 gap-8 md:gap-6">
+            {/* Dashed connector — desktop only */}
+            <div className="hidden md:block absolute top-10 left-[calc(16.66%+1rem)] right-[calc(16.66%+1rem)] border-t-2 border-dashed border-primary/25 z-0" />
+
+            {[
+              {
+                step: "01",
+                icon: Download,
+                title: "Download & Sign Up",
+                desc: "Create your account in under 2 minutes. No paperwork, no bank visits, no approval waiting.",
+              },
+              {
+                step: "02",
+                icon: Plug,
+                title: "Connect Your Business",
+                desc: "Add your products, staff, and payment methods. We walk you through everything step by step.",
+              },
+              {
+                step: "03",
+                icon: Rocket,
+                title: "Start Selling",
+                desc: "Accept payments, track stock, and send WhatsApp receipts to customers from day one.",
+              },
+            ].map((s, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15, duration: 0.5 }}
+                className="relative z-10 flex flex-col items-center text-center bg-card border border-border/50 rounded-3xl p-8 shadow-sm hover:shadow-md hover:border-primary/30 transition-all"
+              >
+                <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20 mb-5">
+                  <s.icon className="w-7 h-7 text-white" />
+                </div>
+                <div className="text-xs font-black text-primary/40 tracking-widest mb-2 font-display">STEP {s.step}</div>
+                <h3 className="text-lg font-bold font-display mb-3">{s.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Strip */}
+      <StatsStrip />
 
       {/* Features Grid */}
       <section id="features" className="py-24 relative">
@@ -549,14 +701,19 @@ export default function LandingPage() {
                         : "border-border/50 bg-card hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 hover:scale-[1.01]"
                     }`}
                   >
-                    <div
-                      className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-colors ${
-                        isSelected ? "bg-white/20" : "bg-primary/10"
-                      }`}
-                    >
-                      <feature.icon
-                        className={`w-6 h-6 ${isSelected ? "text-white" : "text-primary"}`}
-                      />
+                    <div className="relative w-12 h-12 mb-4">
+                      {isSelected && (
+                        <span className="absolute inset-0 rounded-2xl bg-white/40 animate-pulse-ring" />
+                      )}
+                      <div
+                        className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors relative z-10 ${
+                          isSelected ? "bg-white/20" : "bg-primary/10"
+                        }`}
+                      >
+                        <feature.icon
+                          className={`w-6 h-6 ${isSelected ? "text-white" : "text-primary"}`}
+                        />
+                      </div>
                     </div>
                     <h3
                       className={`text-base font-bold font-display mb-2 ${
@@ -667,6 +824,13 @@ export default function LandingPage() {
           <div className="bg-foreground text-background rounded-[2rem] md:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center max-w-5xl mx-auto shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary rounded-full blur-[100px] opacity-50" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary rounded-full blur-[100px] opacity-50" />
+            {/* Decorative pulse rings */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-[300px] h-[300px] md:w-[500px] md:h-[500px] rounded-full border border-white/5 animate-pulse-ring" />
+            </div>
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-[200px] h-[200px] md:w-[350px] md:h-[350px] rounded-full border border-white/5 animate-pulse-ring" style={{ animationDelay: "1s" }} />
+            </div>
 
             <div className="relative z-10">
               <h2 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold mb-4 md:mb-6">
