@@ -38,7 +38,6 @@ import {
 } from "lucide-react";
 import { SiWhatsapp, SiMastercard, SiVisa } from "react-icons/si";
 
-import mindMapImg from "@assets/Screenshot_2026-06-22_182150_1782211275956.png";
 import heroOwnerImg from "../assets/hero-owner.png";
 import foodTruckImg from "../assets/food-truck.png";
 import salonOwnerImg from "../assets/salon-owner.png";
@@ -659,54 +658,6 @@ export default function LandingPage() {
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
-      </section>
-
-      {/* Mindmap / Overview Section */}
-      <section className="py-24 bg-foreground text-background relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/10 blur-[100px] rounded-full" />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-3xl md:text-5xl font-display font-bold mb-6">
-                The entire ecosystem mapped out.
-              </h2>
-              <p className="text-lg text-white/70 mb-8">
-                VukaPay isn't just a card machine. It's a complete operating
-                system for your business, connecting your sales, inventory, and
-                customers in real-time.
-              </p>
-
-              <ul className="space-y-4">
-                {[
-                  "Automated daily reconciliation",
-                  "Smart inventory with low-stock alerts",
-                  "Built-in micro-lending access based on sales",
-                  "Works completely offline when networks drop",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-white/90">
-                    <CheckCircle2 className="w-5 h-5 text-primary" />
-                    <span className="text-lg">{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <Button
-                size="lg"
-                className="mt-10 bg-white text-foreground hover:bg-white/90 rounded-full px-8"
-              >
-                Explore Platform Capabilities
-              </Button>
-            </div>
-
-            <div className="bg-white/5 p-4 rounded-3xl backdrop-blur-sm border border-white/10">
-              <img
-                src={mindMapImg}
-                alt="Platform Mind Map"
-                className="w-full h-auto rounded-2xl shadow-2xl"
-              />
-            </div>
-          </div>
         </div>
       </section>
 
