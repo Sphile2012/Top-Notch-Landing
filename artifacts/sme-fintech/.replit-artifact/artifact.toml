@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SME FinTech Platform"
+version = "1.0.0"
+id = "artifacts/sme-fintech"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18328
+
+[services.development]
+run = "pnpm --filter @workspace/sme-fintech run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sme-fintech", "run", "build" ]
+publicDir = "artifacts/sme-fintech/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18328"
+BASE_PATH = "/"

@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "9RLu503f6B_pQhq-v73Wr"
+uri = "file://artifacts/sme-fintech/src/assets/hero-owner.png"
+type = "image"
+title = "Spaza shop owner using mobile"
+
+[[generated]]
+id = "pZwZMO-rRELK9bVedRA0v"
+uri = "file://artifacts/sme-fintech/src/assets/food-truck.png"
+type = "image"
+title = "Food truck owner serving"
+
+[[generated]]
+id = "3NMpbhKiTPYdasXN4lt4w"
+uri = "file://artifacts/sme-fintech/src/assets/salon-owner.png"
+type = "image"
+title = "Salon owner smiling"
